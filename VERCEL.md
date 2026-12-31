@@ -7,12 +7,12 @@ The repository includes the editable frontend, actual 12.2 MB trained ONNX model
 ## Import the GitHub repository
 
 1. Open https://vercel.com/new and import `abckids1202/Quasarix-BinVision`.
-2. Keep **Root Directory** at the repository root (`./`). The tracked `vercel.json` configures the build:
+2. Set **Root Directory** to **`frontend`**. The tracked `frontend/vercel.json` configures the build. Remove any old dashboard overrides containing `--prefix frontend`:
    - Framework: Vite
-   - Install command: `npm --prefix frontend ci`
+   - Install command: `npm ci`
    - Build command: `npm run build`
-   - Output directory: `frontend/dist`
-   - Node.js: 22.x (specified in the root package.json)
+   - Output directory: `dist`
+   - Node.js: 22.x (specified in frontend/package.json)
 3. No environment variables or API keys are needed. Deploy the `main` branch to Production.
 4. Open the production HTTPS URL on your phone, wait for **Detector ready**, then choose **Start camera** and allow camera access. The preview/deployment URL may have Vercel protection depending on your project settings; use a production URL accessible without signing in for the bin demonstration.
 
@@ -34,3 +34,7 @@ This is a static browser app; the model and runtime are served as files, and all
 The existing Sites deployment continues to work independently. Deployment to Vercel does not unpublish it. Training metrics in README.md are historical measured Colab results; they are not browser or physical-bin accuracy claims.
 
 References: https://vercel.com/docs/frameworks/frontend/vite and https://vercel.com/docs/project-configuration/vercel-json.
+
+## Install error: missing package-lock.json
+
+If the log runs `npm --prefix frontend ci` while the Vercel Root Directory is already `frontend`, it looks for a nonexistent nested `frontend/frontend` package. Use the single configuration above: Root Directory `frontend`, Install `npm ci`, Build `npm run build`, Output `dist`. This repository no longer has a competing root-level vercel.json. Redeploy the latest main commit, not the original `7b47177` deployment. The root convenience npm scripts remain available for local use.
