@@ -1,0 +1,33 @@
+{
+  "model": "waste.onnx",
+  "sha256": "a366c938befdf150d5251775473096135de6bd8d85ded3d0d1a78f980486dee4",
+  "classes": {
+    "0": "waste"
+  },
+  "input_name": "images",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "input_dtype": "float32",
+  "color": "RGB",
+  "normalization": "divide by 255",
+  "resize": "aspect-preserving letterbox, padding RGB 114; save scale and integer left/top padding",
+  "output_name": "output0",
+  "output_shape": [
+    1,
+    5,
+    8400
+  ],
+  "output": "[batch, 4 + num_classes, candidates]; cx,cy,w,h in input pixels, then waste score; no objectness channel",
+  "postprocess": "score filter, cxcywh to xyxy, IoU NMS, undo letterbox, clip to source dimensions",
+  "initial_confidence": 0.25,
+  "initial_nms_iou": 0.45,
+  "threshold_note": "Starting values only; tune on validation/real-bin development scenes, never on test.",
+  "message": "Waste detected",
+  "onnx_opset": 17,
+  "embedded_nms": false,
+  "browser_status": "Export checked with ONNX checker and CPU ORT; browser performance not tested"
+}

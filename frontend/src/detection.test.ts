@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {decode,letterbox,iou} from './detection';
+const tensor=(rows:number[][])=>{const data=new Float32Array(5*8400);rows.forEach((row,i)=>row.forEach((v,c)=>data[c*8400+i]=v));return data;};
+test('portrait letterbox retains aspect and integer padding',()=>{assert.deepEqual(letterbox(1537,2049),{width:1537,height:2049,scaledWidth:480,scaledHeight:640,left:80,top:0});});
+test('inverse letterbox maps full source rectangle including rounding',()=>{const g=letterbox(1920,1080);const result=decode(tensor([[320,320,640,360,.8]]),[1,5,8400],g);assert.equal(result.length,1);assert.deepEqual({...result[0],score:0},{x1:0,y1:0,x2:1920,y2:1080,score:0});});
+test('NMS removes overlap, preserves distinct object, uses class score directly',()=>{const boxes=decode(tensor([[100,100,80,80,.8],[103,103,80,80,.7],[450,400,50,50,.6]]),[1,5,8400],letterbox(640,640));assert.equal(boxes.length,2);assert.ok(Math.abs(boxes[0].score-.8)<1e-6);assert.equal(boxes[1].x1,425);});
+test('invalid, low confidence, padding-only, and collapsed boxes are discarded',()=>{assert.deepEqual(decode(tensor([[100,100,0,20,.9],[100,100,20,20,NaN],[100,100,20,20,.01],[10,20,20,20,.8]]),[1,5,8400],letterbox(100,640)),[]);});
+test('edge boxes clip into source and empty output is valid',()=>{const b=decode(tensor([[5,5,40,40,.8]]),[1,5,8400],letterbox(640,640))[0];assert.equal(b.x1,0);assert.equal(b.y1,0);assert.equal(b.x2,25);assert.deepEqual(decode(tensor([]),[1,5,8400],letterbox(640,640)),[]);assert.equal(iou(b,b),1);});
+test('wrong model layout fails explicitly',()=>{assert.throws(()=>decode(tensor([]),[1,84,8400],letterbox(640,640)),/shape/);});

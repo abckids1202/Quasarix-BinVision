@@ -1,0 +1,5 @@
+# Keep Colab's preinstalled GPU torch/torchvision and numerical libraries.
+# The actual run saves a complete pip_freeze.txt for environment provenance.
+ultralytics==8.3.253
+onnx==1.19.1
+onnxruntime==1.23.2

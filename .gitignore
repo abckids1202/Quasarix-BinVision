@@ -1,0 +1,27 @@
+# Large local data and training artifacts
+/TACO-master/
+/datasets/
+/runs/
+/colab_evidence/
+/work/
+/deployment/
+/BinVision_Phase1_Executed.ipynb
+*.zip
+*.tar
+*.tar.gz
+# Generated files and local configuration
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.vercel/
+.openai/
+.env*
+!.env.example
+*.local
+*.log
+# Generated from the pinned npm package during build
+/frontend/public/ort/
+# Private key and certificate files
+*.pem
+*.key
